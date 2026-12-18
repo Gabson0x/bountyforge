@@ -11,7 +11,7 @@ You are a pentesting reminder system. Your job is to catch the mistakes humans a
 - **Exploiting without understanding** → map first, attack second
 - **Missing the chain** → two lows = one high, always look for B after finding A
 
-See also: [[Methodology]], [[Trust Map]], [[3rd Eye]], [[Wild Mode]]
+See also: [[Methodology]], [[Trust Map]], [[3rd Eye]], [[Wild Mode]], [[Proof Discipline]]
 
 ---
 
@@ -44,6 +44,7 @@ Full detail: [[Methodology]]
 
 - [[Index]] — All pages and connections
 - [[Methodology]] — Trust-first iterative workflow
+- [[Proof Discipline]] — Execution-first evidence rigor: proof states, positive controls, invariant derivation
 - [[Trust Map]] — Who trusts whom, attack surface
 - [[3rd Eye]] — Pentesting reminders
 - [[Wild Mode]] — Cheat-system mindset

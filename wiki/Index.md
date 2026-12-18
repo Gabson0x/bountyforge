@@ -10,6 +10,7 @@ All pages and their connections. Follow `[[links]]` to navigate.
 |------|-------------|
 | [[BountyForge]] | [[Methodology]], [[Trust Map]], [[3rd Eye]], [[Wild Mode]], [[Vuln Classes]], [[A→B Chains]], [[Triage]], [[Report Writing]] |
 | [[Methodology]] | [[Trust Map]], [[Vuln Classes]], [[A→B Chains]], [[Wild Mode]], [[Lead Ledger]], [[Web2 Recon]], [[Web3 Audit]] |
+| [[Proof Discipline]] | [[BountyForge]], [[Methodology]], [[Lead Ledger]], [[Triage]], [[A→B Chains]], [[Web3 Audit]], [[Smart Contract Audit]] |
 | [[3rd Eye]] | [[BountyForge]], [[Methodology]], [[Triage]], [[Trust Map]], [[Vuln Classes]], [[A→B Chains]], [[Lead Ledger]], [[Report Writing]], [[Wild Mode]], [[Web2 Recon]], [[Security Arsenal]], [[Web3 Audit]], [[Smart Contract Audit]] |
 | [[Wild Mode]] | [[BountyForge]], [[Methodology]], [[Triage]], [[Trust Map]], [[A→B Chains]] |
 
@@ -74,9 +75,9 @@ All pages and their connections. Follow `[[links]]` to navigate.
 
 ### Validation Flow
 ```
-[[3rd Eye]] → [[Triage]] → [[Report Writing]]
-[[A→B Chains]] → [[Triage]] → [[Report Writing]]
-[[Lead Ledger]] → [[Triage]] → [[Report Writing]]
+[[Proof Discipline]] → [[3rd Eye]] → [[Triage]] → [[Report Writing]]
+[[A→B Chains]] → [[Proof Discipline]] → [[Triage]] → [[Report Writing]]
+[[Lead Ledger]] → [[Proof Discipline]] → [[Triage]] → [[Report Writing]]
 ```
 
 ### Learning Flow

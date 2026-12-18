@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- **Proof Discipline** methodology (`wiki/Proof Discipline.md`) — execution-first evidence rigor: proof states (`PROVEN`/`DISPROVEN`/`UNPROVEN`), positive controls, machine-level tracing (read the executor, not the comment), invariant derivation for cap/conservation claims, trust-boundary naming, adversarial self-review, and bounty-eligible vs technical severity. Wired into `SKILL.md`, `skills/bb-methodology`, and the wiki index.
+- **MCP server** (`mcp/`) — a hybrid Model Context Protocol server (`bountyforge_server.py`) that serves the skill (knowledge resources/prompts/tools) **and** exposes the 31 deterministic `tools/` engines as callable MCP tools (`list_engines`, `engine_help`, `run_engine`), with a strict engine whitelist, no-shell execution, a timeout, and an `authorized=true` gate. A knowledge-only variant (`skill_mcp.py`) is included.
+- **README** — banner + badges, an authorization/scope caveat, on-chain `0x…` and web/API target usage examples, a full Agent Setup & Instructions section, an MCP Server section, and a refreshed structure tree.
+
 ## v4.1.0 (2026-09-16)
 
 ### Changed

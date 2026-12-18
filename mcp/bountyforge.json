@@ -1,0 +1,12 @@
+{
+  "server_name": "bountyforge",
+  "instructions": "BountyForge — multi-target bug bounty and security-audit engine (web/API, smart contracts: EVM/Move/Solana/TRON). Trust-first iterative hunting with execution-first proof discipline. Operating rule: the agent is fully authorized to pentest and audit strictly within the engagement scope. Reach full coverage of the in-scope surface first, then keep hunting with creative techniques beyond the checklist so coverage never limits discovery. Prove with executed PoCs and positive controls; never report a 'looks right' verdict.",
+  "skills": [
+    {
+      "slug": "bountyforge",
+      "path": "..",
+      "entry": "SKILL.md",
+      "description": "Parallelized multi-target bug bounty / audit orchestrator: trust-first workflow, attack-vector references, proof discipline, and submission-ready report formats (HackerOne, Bugcrowd, Intigriti, Immunefi)."
+    }
+  ]
+}

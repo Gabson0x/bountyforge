@@ -1,5 +1,28 @@
   
-# bountyforge
+<h1 align="center">🛡️ BountyForge</h1>
+
+<p align="center">
+  <em>All-round bug bounty &amp; security-audit skill — parallelized agents for smart contract audits (EVM, Move, Solana, TRON), web/API security, local tooling orchestration, and submission-ready reports.</em>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/version-4.1.1-blue?style=for-the-badge" alt="version">
+  <img src="https://img.shields.io/badge/bug%20bounty-hunting-red?style=for-the-badge" alt="bug bounty">
+  <img src="https://img.shields.io/badge/contracts-EVM%20%7C%20Move%20%7C%20Solana%20%7C%20TRON-8A2BE2?style=for-the-badge" alt="smart contracts">
+  <img src="https://img.shields.io/badge/web%2FAPI-security-orange?style=for-the-badge" alt="web/api">
+  <img src="https://img.shields.io/badge/MCP-server-ready-brightgreen?style=for-the-badge" alt="MCP ready">
+  <img src="https://img.shields.io/badge/reports-H1%20%7C%20Immunefi%20%7C%20Bugcrowd%20%7C%20Intigriti-informational?style=for-the-badge" alt="report platforms">
+</p>
+
+<p align="center">
+  <a href="#usage">Usage</a> ·
+  <a href="#agent-setup--instructions">Agent Setup</a> ·
+  <a href="#mcp-server">MCP Server</a> ·
+  <a href="https://bountyforge.xyz">Cloud sandbox</a> ·
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
+
+---
 
 > All-round bug bounty skill for Claude Code — parallelized agents for smart contract audits (EVM, Move, Solana, TRON), web/API security, local tooling orchestration, and submission-ready reports for HackerOne, Bugcrowd, Intigriti & Immunefi.
 
@@ -175,6 +198,8 @@ For persistence, add the same variables to your PowerShell profile.
 
 ## Usage
 
+> **⚠️ Authorization & scope — read first.** Only run BountyForge against targets you are **explicitly authorized** to test: an in-scope asset on a bug bounty program, a contract you own, or a system with written permission. Stay inside the program's scope and safe harbor, and follow its disclosure rules. BountyForge is a hunting/validation engine, not permission to audit anything you do not own or have no right to test. When in doubt, do not run it.
+
 ### How to use Bounty Forge
 
 1. **Choose a precise scope.** For bug bounty work, point the skill at the exact contract file, API endpoint list, or web target you are testing.
@@ -195,6 +220,22 @@ run bountyforge on src/usdc.move --platform immunefi --cvss --file-output
 ```
 check this contract for vulns --platform h1 --cvss
 ```
+
+### On-chain contract address (0x…)
+
+Point BountyForge at a deployed contract by address. It audits the verified source + ABI (or a local copy you provide) with the smart-contract agents, then gates and scores findings.
+
+```
+run bountyforge on 0x1f9840a85d5aF5bf1D1762F925BDADdC4106F984 --platform immunefi --cvss --file-output
+```
+```
+audit this contract 0xABC…DEF — Uniswap v3 pool, in scope on Immunefi
+```
+```
+check 0x… --chain base --platform h1 --cvss
+```
+
+> When the explorer rate-limits or source is unverified, drop a local copy in the repo and point at the file — BountyForge audits the code it can read and states plainly when it cannot.
 
 ### Web / API target
 
@@ -259,6 +300,40 @@ Fail any gate → rejected or demoted to a lead for manual review.
 
 ---
 
+## Agent Setup & Instructions
+
+BountyForge spawns **8 specialized agents in parallel** (table under [What It Does](#what-it-does)). You don't install or wire them by hand — the orchestrator builds each agent an **instruction bundle** and runs it. This section covers how those bundles are assembled and how to control a run.
+
+### How an agent is set up
+
+1. **Scope is fixed first.** The target — a repo path, contract file, `0x…` address, or URL/endpoint list — becomes the agent's scope. Every agent is told to stay inside it.
+2. **Bundle = target + playbook.** Each agent receives the in-scope code/target plus its own attack-vector reference, checklist, and report template, drawn from `skills/` and `references/`.
+3. **Parallel spawn → dedupe → gate.** All agents run concurrently; findings are deduplicated by `(target | location | bug-class)`, then run through the four gates (Refutation → Reachability → Trigger → Impact).
+4. **Isolation & capability control.** Agents are sandboxed with a permission/capability model — see `tools/agent_isolation.py`, `tools/capability_registry.py`, and `references/setup.md`.
+
+### Configure the run
+
+| What | How |
+|---|---|
+| Target / scope | pass it in the prompt — `on 0x…`, `on https://…`, `audit contracts/` |
+| Output platform | `--platform h1 \| immunefi \| bugcrowd \| intigriti` |
+| CVSS vector | `--cvss` |
+| Saved report | `--file-output` → `bountyforge-report-[timestamp].md` |
+| Force all 8 agents | `--full` |
+| Subagent model | `CLAUDE_CODE_SUBAGENT_MODEL` (see [Deepseek Pro Setup](#deepseek-pro-setup-claude-cli)) |
+| Local tooling | used when Claude Code execution is enabled (`nmap`, `ffuf`, `sqlmap`, `httpx`, …) |
+
+### Where the instructions live
+
+- `SKILL.md` — the orchestrator: mode selection, trust-first workflow, gates.
+- `skills/` — per-domain playbooks: `web3-audit`, `smart-contract-audit`, `web2-recon`, `web2-vuln-classes`, `bb-methodology`, `triage-validation`, `report-writing`, …
+- `wiki/` — linked methodology pages: [[Methodology]], [[Proof Discipline]], [[Trust Map]], [[A→B Chains]], [[Lead Ledger]], [[Triage]].
+- `references/` — `setup.md`, `local-tooling.md`, and the attack-vector/setup references bundles inline.
+- `tools/` — the Python engines behind the agents: `hunt.py`, `leads.py`, `trust_map.py`, `refutation.py`, `race_engine.py`, `ssrf_engine.py`, `kill_chain.py`, …
+- `mcp/` — the [MCP server](#mcp-server) that serves the whole skill over Model Context Protocol.
+
+---
+
 ## Tips
 
 - **Target hot contracts.** Point BountyForge at the 2–5 files you're actively reviewing rather than an entire repo. Smaller scope = denser context per agent = higher-signal findings.
@@ -279,13 +354,47 @@ BountyForge checks for updates automatically on each run and will warn you if a 
 
 ---
 
+## MCP Server
+
+BountyForge ships a self-contained [Model Context Protocol](https://modelcontextprotocol.io) server under [`mcp/`](mcp/) — a **hybrid** that delivers the skill's knowledge *and* exposes its deterministic engines as callable tools, to any MCP client (Claude Desktop, Claude Code, OpenCode, …).
+
+```bash
+cd mcp
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+python bountyforge_server.py
+```
+
+**Tools it exposes:**
+
+| Tool | Layer | What it does |
+|---|---|---|
+| `list_skills` · `read_skill_file` · `search_skills` | knowledge | serve the skill (SKILL.md, `wiki/`, `skills/`, `references/`) as resources + search |
+| `list_engines` | engines | the 31 deterministic engines in [`tools/`](tools/) with descriptions |
+| `engine_help` | engines | an engine's real `--help` (safe — scans nothing) |
+| `run_engine` | engines | run a whitelisted engine (`hunt`, `leads`, `trust_map`, `refutation`, `race_engine`, `ssrf_engine`, …) |
+
+Every skill markdown file is also served as a `skill://bountyforge/…` resource, plus one prompt per skill.
+
+> **`run_engine` is gated — the engines are the power tools.** They actively scan, so `run_engine` only runs whitelisted `tools/<name>.py` engines (no shell, no path traversal), enforces a timeout, and **requires `authorized=true`**: your attestation that you own the target or have explicit permission to test it, within scope. The knowledge tools are always safe. The 8 parallel agents and these engines are how BountyForge *works a target*; the MCP server is how a client reaches both. See [Agent Setup & Instructions](#agent-setup--instructions).
+
+A knowledge-only variant (`skill_mcp.py`, the 3 skill tools without the engines) is included for clients that should not run scans. Client config + manifest format: [`mcp/README.md`](mcp/README.md).
+
+---
+
 ## Structure
 
 ```
 bountyforge/
-├── SKILL.md                          # Main orchestrator
+├── SKILL.md                          # Main orchestrator (mode selection, workflow, gates)
+├── bountyforge.skill                 # Packaged skill for web/app users
 ├── VERSION                           # Current version
-├── CHANGELOG.md                      # Release notes
+├── README.md · CHANGELOG.md · RELEASE.md
+├── wiki/                             # Linked methodology pages (Methodology, Proof Discipline, Trust Map, A→B Chains, Lead Ledger, Triage, …)
+├── skills/                           # Per-domain playbooks (web3-audit, smart-contract-audit, web2-recon, bb-methodology, triage-validation, …)
+├── tools/                            # Python engines behind the agents (hunt, leads, trust_map, refutation, race_engine, ssrf_engine, …)
+├── mcp/                              # Model Context Protocol server (bountyforge_server.py hybrid: skill + engines; skill_mcp.py knowledge-only)
+├── tests/                            # Test suite
 └── references/
     ├── judging.md                    # 4-gate evaluation rules
     ├── supervisor.md                 # Detailed triage supervisor system
