@@ -1,5 +1,40 @@
 # Release Notes
 
+## v4.2.0 — Mature Target Hunting + End-to-End Enforcement (2026-12-20)
+
+**Methodology release.** Adds the *Mature Target Hunting* doctrine — how to find the
+one real bug in an audited, mature codebase where coverage + fuzzing come back clean —
+and makes SKILL.md enforce the rules end-to-end so listed methodology is actually
+loaded and followed, not just indexed.
+
+### What Changed
+
+- **`wiki/Mature Target Hunting.md`** — doctrine (*a rigorous "no" is a result; never
+  pad*) + 4 techniques: (1) import vuln *classes* from public corpora/writeups before
+  reading code; (2) **atom-level consistency scoping** — for every math/compute atom
+  (divisor, denominator, accumulator, ratio, cap, share↔asset conversion) run 4 checks:
+  validation, equality-invariant (`A == B` where it must be, e.g. stake-cap ==
+  reward-denominator), complexity consistency (O(n²) hiding in a "cheap" op), bounds /
+  overflow at realistic input; (3) calibrate the fuzzing role (parsers/decoders vs
+  invariant-testing for accounting/logic); (4) real-harness measurement + root-cause
+  isolation to kill the "test artifact" objection.
+- **`references/attack-vectors/external-pattern-sources.md`** — the vuln-class import
+  sources: **web3-audits.dicksonwu.xyz** (175,640-finding searchable/downloadable
+  corpus) + **danielboye.xyz/writing** (mechanism writeups, e.g. the Hyperlane
+  unbounded-recursion → consensus-crash class) + the class-import workflow.
+- **SKILL.md** — added **"Follow It End-To-End (the contract)"** directive (run the
+  methodology end-to-end, nothing else; load the pages the Mode table names); wired
+  `[[Mature Target Hunting]]` into Mode Selection so it loads on `--solidity/--move/
+  --solana` audits.
+- **`skills/bb-methodology`** — added an active **"MATURE / AUDITED TARGETS"** checklist
+  (mirrors how Proof Discipline is wired as "PROVE, DON'T ASSUME") so the methodology is
+  *applied*, not just listed; fixed dead `[[External Pattern Sources]]` links to explicit
+  paths (this repo references `references/` files by path).
+- Carries the prior Unreleased work: **Proof Discipline** methodology, the hybrid **MCP
+  server**, and the **README** overhaul.
+
+---
+
 ## v4.1.0 — Slim Orchestrator, On-Demand Loading (2026-09-16)
 
 **Context-budget release.** The SKILL.md is now 872 lines (was 2,992) without dropping content — deep material moved verbatim into 9 new `references/` files and loads only when its trigger fires.

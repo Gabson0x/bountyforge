@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## v4.2.0 (2026-12-20)
+
 ### Added
 - **Mature Target Hunting** methodology (`wiki/Mature Target Hunting.md`) + **External Pattern Sources** (`references/attack-vectors/external-pattern-sources.md`) — how to find the one real bug in an *audited, mature* codebase where coverage + fuzzing come back clean and the payout bar is High/Critical. Doctrine: a rigorous "no" is a result (never pad). Technique 1: import vuln *classes* from public corpora/writeups before reading code — **web3-audits.dicksonwu.xyz** (175,640-finding searchable/downloadable DB) + **danielboye.xyz/writing** (mechanism writeups, e.g. the Hyperlane unbounded-recursion→consensus-crash class). Technique 2: **atom-level consistency scoping** — for every math/compute atom (divisor, denominator, accumulator, ratio, cap, share↔asset conversion) run 4 questions: validation (degenerate value?), equality invariant (`A == B` where it must be — e.g. stake-cap == reward-denominator), complexity consistency (O(n²) hiding in a "cheap" op), bounds/overflow at realistic input. Technique 3: calibrate fuzzing (parsers/decoders) vs invariant-testing (accounting/logic). Technique 4: real-harness measurement + root-cause isolation to kill "it's an artifact." Wired into the wiki index + README structure.
 - **Proof Discipline** methodology (`wiki/Proof Discipline.md`) — execution-first evidence rigor: proof states (`PROVEN`/`DISPROVEN`/`UNPROVEN`), positive controls, machine-level tracing (read the executor, not the comment), invariant derivation for cap/conservation claims, trust-boundary naming, adversarial self-review, and bounty-eligible vs technical severity. Wired into `SKILL.md`, `skills/bb-methodology`, and the wiki index.
