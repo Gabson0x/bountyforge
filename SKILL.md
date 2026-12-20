@@ -27,6 +27,18 @@ A proven trigger with untraced impact is an **OPEN LEAD**, not a kill. See [[Lea
 
 ---
 
+## Follow It End-To-End (the contract)
+
+This methodology is the whole job. Run it **end-to-end on every hunt** — the loop,
+the two-question rule, the checklist, proof discipline, and (on audited targets)
+mature-target hunting. **Nothing else:** no skipped steps, no freelancing, no
+substituting your own judgment for the rules, no "close enough." You are the 3rd
+eye — you enforce these rules and only these rules. If a step genuinely does not
+apply, write why and move on; you never silently drop it. Load the pages the Mode
+table names — a rule you list but do not load and run is not followed.
+
+---
+
 ## Trust-First Workflow
 
 ```
@@ -81,9 +93,9 @@ Full detail: [[Methodology]]
 | Mode | Trigger | Load |
 |------|---------|------|
 | `--web` | URL, endpoint, API | [[Web2 Recon]], [[Vuln Classes]] |
-| `--solidity` | `.sol`, EVM | [[Web3 Audit]], [[Web3 Bug Classes]], [[Web3 Grep Arsenal]], [[Web3 POC Foundry]] |
-| `--move` | `.move`, Aptos | [[Web3 Audit]], [[Web3 Bug Classes]] |
-| `--solana` | `.rs`, Anchor | [[Web3 Audit]], [[Web3 Bug Classes]] |
+| `--solidity` | `.sol`, EVM | [[Web3 Audit]], [[Web3 Bug Classes]], [[Web3 Grep Arsenal]], [[Web3 POC Foundry]], [[Mature Target Hunting]] |
+| `--move` | `.move`, Aptos | [[Web3 Audit]], [[Web3 Bug Classes]], [[Mature Target Hunting]] |
+| `--solana` | `.rs`, Anchor | [[Web3 Audit]], [[Web3 Bug Classes]], [[Mature Target Hunting]] |
 | `--full` | No specific mode | All applicable |
 | `--report` | "write report" | [[Report Writing]], [[Web3 Triage Report]] |
 | `--triage` | Findings list | [[Triage]], [[Web3 Triage Report]] |

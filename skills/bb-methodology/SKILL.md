@@ -60,6 +60,29 @@ Every finding has TWO independent questions. Answer BOTH:
 
 ---
 
+## MATURE / AUDITED TARGETS  (see [[Mature Target Hunting]])
+
+When the target is heavily audited — coverage + fuzzing come back clean and the
+payout bar is High/Critical only — the bug lives in the **gaps**, not the obvious
+paths. Run this before declaring anything "clean":
+
+- [ ] **Imported classes first?** Pulled High/Critical vuln classes for this stack
+      from public corpora/writeups *before* reading code. See `references/attack-vectors/external-pattern-sources.md`.
+- [ ] **Atom-scoped the math?** Every divisor / denominator / accumulator / ratio /
+      cap on the money-or-consensus path checked against the 4 consistency questions:
+      validation (degenerate value?), equality invariant (`A == B` where it must be —
+      e.g. stake-cap == reward-denominator), complexity consistency (O(n²) hiding in a
+      "cheap" op?), bounds/overflow at *realistic* input.
+- [ ] **Fuzzing vs invariants?** Fuzzed the parsers/decoders; *invariant-tested* the
+      accounting (conservation, monotonicity, denominator consistency). Fuzzing will
+      not surface a logic/accounting bug.
+- [ ] **Real harness + isolation?** Metered the real component (no mocks); isolated
+      the root cause to kill the "test artifact" objection.
+- [ ] **Honest grading?** A rigorous "no" is logged as a result; severity from
+      *demonstrated* impact only; never padded. (See [[Proof Discipline]].)
+
+---
+
 ## 3RD EYE CHECKLIST
 
 ### DON'T ASSUME

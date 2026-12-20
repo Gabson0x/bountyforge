@@ -12,7 +12,7 @@ techniques below — not from coverage, not from fuzzing.
 
 See also: [[Methodology]], [[Proof Discipline]], [[Web3 Audit]],
 [[Smart Contract Audit]], [[Vuln Classes]], [[A→B Chains]], [[Lead Ledger]],
-[[External Pattern Sources]]
+`references/attack-vectors/external-pattern-sources.md`
 
 ---
 
@@ -39,7 +39,7 @@ left. The wins live in the **gaps where a known class does not fit the target's
 specific shape**. So load the shapes first.
 
 1. Pull High/Critical findings for the target's stack from public audit corpora
-   and writeups — see [[External Pattern Sources]].
+   and writeups — see `references/attack-vectors/external-pattern-sources.md`.
 2. Extract the *classes* (e.g. Cosmos `consensus_node.*`, `dos.unbounded_work`,
    "unbounded recursion + caller-controlled gas → consensus crash").
 3. Map each class onto this codebase's shapes and hunt *those*.
@@ -130,4 +130,4 @@ Greenfield / unaudited targets: standard coverage + checklists
 low-hanging fruit is real. Mature-target hunting is for when the surface is picked
 clean and only the gaps remain.
 
-Next: [[External Pattern Sources]] → [[Web3 Audit]]
+Next: `references/attack-vectors/external-pattern-sources.md` → [[Web3 Audit]]
