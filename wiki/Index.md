@@ -11,6 +11,7 @@ All pages and their connections. Follow `[[links]]` to navigate.
 | [[BountyForge]] | [[Methodology]], [[Trust Map]], [[3rd Eye]], [[Wild Mode]], [[Vuln Classes]], [[A→B Chains]], [[Triage]], [[Report Writing]] |
 | [[Methodology]] | [[Trust Map]], [[Vuln Classes]], [[A→B Chains]], [[Wild Mode]], [[Lead Ledger]], [[Web2 Recon]], [[Web3 Audit]] |
 | [[Proof Discipline]] | [[BountyForge]], [[Methodology]], [[Lead Ledger]], [[Triage]], [[A→B Chains]], [[Web3 Audit]], [[Smart Contract Audit]] |
+| [[Mature Target Hunting]] | [[Methodology]], [[Proof Discipline]], [[Web3 Audit]], [[Smart Contract Audit]], [[Vuln Classes]], [[A→B Chains]], [[Lead Ledger]], [[External Pattern Sources]] |
 | [[3rd Eye]] | [[BountyForge]], [[Methodology]], [[Triage]], [[Trust Map]], [[Vuln Classes]], [[A→B Chains]], [[Lead Ledger]], [[Report Writing]], [[Wild Mode]], [[Web2 Recon]], [[Security Arsenal]], [[Web3 Audit]], [[Smart Contract Audit]] |
 | [[Wild Mode]] | [[BountyForge]], [[Methodology]], [[Triage]], [[Trust Map]], [[A→B Chains]] |
 

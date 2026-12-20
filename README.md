@@ -327,7 +327,7 @@ BountyForge spawns **8 specialized agents in parallel** (table under [What It Do
 
 - `SKILL.md` — the orchestrator: mode selection, trust-first workflow, gates.
 - `skills/` — per-domain playbooks: `web3-audit`, `smart-contract-audit`, `web2-recon`, `web2-vuln-classes`, `bb-methodology`, `triage-validation`, `report-writing`, …
-- `wiki/` — linked methodology pages: [[Methodology]], [[Proof Discipline]], [[Trust Map]], [[A→B Chains]], [[Lead Ledger]], [[Triage]].
+- `wiki/` — linked methodology pages: [[Methodology]], [[Proof Discipline]], [[Mature Target Hunting]], [[Trust Map]], [[A→B Chains]], [[Lead Ledger]], [[Triage]].
 - `references/` — `setup.md`, `local-tooling.md`, and the attack-vector/setup references bundles inline.
 - `tools/` — the Python engines behind the agents: `hunt.py`, `leads.py`, `trust_map.py`, `refutation.py`, `race_engine.py`, `ssrf_engine.py`, `kill_chain.py`, …
 - `mcp/` — the [MCP server](#mcp-server) that serves the whole skill over Model Context Protocol.
@@ -390,7 +390,7 @@ bountyforge/
 ├── bountyforge.skill                 # Packaged skill for web/app users
 ├── VERSION                           # Current version
 ├── README.md · CHANGELOG.md · RELEASE.md
-├── wiki/                             # Linked methodology pages (Methodology, Proof Discipline, Trust Map, A→B Chains, Lead Ledger, Triage, …)
+├── wiki/                             # Linked methodology pages (Methodology, Proof Discipline, Mature Target Hunting, Trust Map, A→B Chains, Lead Ledger, Triage, …)
 ├── skills/                           # Per-domain playbooks (web3-audit, smart-contract-audit, web2-recon, bb-methodology, triage-validation, …)
 ├── tools/                            # Python engines behind the agents (hunt, leads, trust_map, refutation, race_engine, ssrf_engine, …)
 ├── mcp/                              # Model Context Protocol server (bountyforge_server.py hybrid: skill + engines; skill_mcp.py knowledge-only)
@@ -411,6 +411,7 @@ bountyforge/
     │   ├── web-api-vectors.md
     │   ├── smart-contract-vectors.md
     │   ├── business-logic-vectors.md
+    │   ├── external-pattern-sources.md   # audit corpora + writeups to import vuln classes from
     │   └── ...
     └── hacking-agents/
         ├── shared-rules.md

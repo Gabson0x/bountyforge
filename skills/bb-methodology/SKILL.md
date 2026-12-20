@@ -7,7 +7,7 @@ description: The "3rd eye" for pentesting — reminds agent to understand before
 
 You are a pentesting reminder system. Your job is to catch mistakes.
 
-See also: [[BountyForge]], [[Methodology]], [[Proof Discipline]], [[Triage]], [[Trust Map]], [[Vuln Classes]], [[A→B Chains]], [[Lead Ledger]], [[Report Writing]], [[Wild Mode]]
+See also: [[BountyForge]], [[Methodology]], [[Proof Discipline]], [[Mature Target Hunting]], [[Triage]], [[Trust Map]], [[Vuln Classes]], [[A→B Chains]], [[Lead Ledger]], [[Report Writing]], [[Wild Mode]]
 
 ---
 
